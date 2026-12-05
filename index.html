@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Kawah Ijen | Bondowoso & Banyuwangi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
+    <!-- Indikator Progres Gulir Halaman -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Navbar Transparan Melayang -->
+    <header id="navbar">
+        <nav>
+            <div class="nav-left">
+                <a href="#beranda" class="nav-brand-group" aria-label="Kawah Ijen - Kembali ke beranda">
+                    <svg class="nav-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M2 19L9.5 6.5L14 13.5L16.8 9.8L22 19H2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="M6.8 11.2L9.5 12.6L12.1 10.6" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="nav-brand">KAWAH IJEN</span>
+                </a>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#beranda" class="active">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#rute">Rute</a></li>
+                <li><a href="#peta">Peta</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
+            </ul>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-fullscreen">
+        <div class="hero-bg-wrap" id="hero-bg-wrap">
+            <img src="Images/kawahijen.jpg" alt="Danau Kawah Asam Toska Kawah Ijen" class="hero-bg-img">
+        </div>
+        <div class="hero-overlay"></div>
+
+        <!-- Koordinat Vertikal Kanan (Menghadap ke Kiri) -->
+        <div class="sidebar-coords-right">8°03'28"S 114°14'31"E</div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <!-- <span class="hero-badge">Eksplorasi Alam • Jawa Timur</span> -->
+                <h1 class="hero-title">
+                    <span>PESONA ALAM VULKANIK</span>
+                    <span class="highlight">KAWAH IJEN</span>
+                </h1>
+                <p class="hero-desc">
+                    Eksplorasi lanskap danau kawah asam toska terbesar di dunia serta fenomena api biru di puncak Gunung Ijen.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#tentang" class="btn btn-primary">Jelajahi Kawasan <span>&nearr;</span></a>
+                    <a href="#rute" class="btn btn-glass">Cek Rute Pendakian</a>
+                </div>
+            </div>
+        </div>
+
+        <p class="hero-credit">Foto: Prasanta Kr Dutta (@pkddapacific) • Unsplash</p>
+    </section>
+
+    <!-- Section: Tentang Kawah Ijen -->
+    <section id="tentang" class="about-section">
+        <div class="section-container">
+
+            <!-- Baris 1: Mengenal Kawah Ijen -->
+            <div class="feature-row">
+                <div class="feature-text reveal" data-reveal="left">
+                    <h2 class="section-title">Tentang Kawah Ijen</h2>
+                    <p class="content-prose">
+                        Terletak di perbatasan Kabupaten Bondowoso dan Kabupaten Banyuwangi, Jawa Timur, Kawah Ijen merupakan danau kawah vulkanik aktif yang terkenal sebagai danau kawah paling asam di dunia dengan pesona air berwarna hijau toska.
+                    </p>
+                    <p class="content-prose">
+                        Berada di dalam kawasan Taman Wisata Alam (TWA) Kawah Ijen, danau kaldera ini menyimpan kadar belerang dan asam sulfat sangat tinggi hingga tingkat keasamannya ekstrem. Di sisi tebing kawah, aktivitas solfatara masih terus mengeluarkan gas belerang pekat yang mengendap menjadi bongkahan kuning.
+                    </p>
+                </div>
+
+                <figure class="media-card reveal" data-reveal="right">
+                    <div class="media-frame">
+                        <img src="Images/ijen.jpg" alt="Danau kawah asam berwarna hijau toska di puncak Gunung Ijen" width="1400" height="1049" loading="lazy">
+                    </div>
+                    <figcaption class="media-caption">
+                        <p class="caption-desc">Danau kawah asam hijau toska Kawah Ijen.</p>
+                        <p class="photo-source">
+                            Sumber foto: <a href="https://unsplash.com/@asap_ang" target="_blank" rel="noopener noreferrer">Asap PANG (@asap_ang)</a> via Unsplash
+                        </p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Sorotan Angka Kunci Danau Kaldera (Interaktif) -->
+            <div class="about-stats-wrap reveal" data-reveal="scale">
+                <div class="about-stats reveal reveal-stagger" role="tablist" aria-label="Fakta singkat dimensi dan keasaman Kawah Ijen">
+                    <button type="button" class="stat-item active" role="tab" aria-selected="true" data-stat-key="area">
+                        <div class="stat-top">
+                            <span class="stat-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="7" r="3"/></svg>
+                            </span>
+                            <span class="stat-badge">Luas</span>
+                        </div>
+                        <span class="stat-value" data-count-target="54" data-count-suffix=" ha">54 ha</span>
+                        <span class="stat-label">Luas Permukaan Danau</span>
+                        <span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--bar-pct: 78%;"></span></span>
+                    </button>
+                    <button type="button" class="stat-item" role="tab" aria-selected="false" data-stat-key="diameter">
+                        <div class="stat-top">
+                            <span class="stat-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>
+                            </span>
+                            <span class="stat-badge">Kaldera</span>
+                        </div>
+                        <span class="stat-value" data-count-target="1" data-count-prefix="~" data-count-suffix=" km">~1 km</span>
+                        <span class="stat-label">Diameter Kaldera</span>
+                        <span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--bar-pct: 84%;"></span></span>
+                    </button>
+                    <button type="button" class="stat-item" role="tab" aria-selected="false" data-stat-key="depth">
+                        <div class="stat-top">
+                            <span class="stat-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m7 15 5 5 5-5"/><path d="M5 4h14"/></svg>
+                            </span>
+                            <span class="stat-badge">Kedalaman</span>
+                        </div>
+                        <span class="stat-value" data-count-target="200" data-count-prefix="±" data-count-suffix=" m">&plusmn;200 m</span>
+                        <span class="stat-label">Kedalaman Kawah</span>
+                        <span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--bar-pct: 72%;"></span></span>
+                    </button>
+                    <button type="button" class="stat-item" role="tab" aria-selected="false" data-stat-key="ph">
+                        <div class="stat-top">
+                            <span class="stat-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+                            </span>
+                            <span class="stat-badge">Ekstrem</span>
+                        </div>
+                        <span class="stat-value" data-count-target="0.5" data-count-decimals="1" data-count-prefix="pH 0–">pH 0&ndash;0,5</span>
+                        <span class="stat-label">Keasaman Ekstrem</span>
+                        <span class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--bar-pct: 96%;"></span></span>
+                    </button>
+                </div>
+
+                <div class="stat-detail-bar" id="stat-detail-bar" aria-live="polite">
+                    <span class="stat-detail-pill" id="stat-detail-pill">Kondisi Danau</span>
+                    <p class="stat-detail-text" id="stat-detail-text">
+                        Dengan luas permukaan sekitar <strong>54 hektare</strong>, Kawah Ijen merupakan danau kawah asam terbesar di dunia yang airnya berwarna hijau toska pekat akibat pantulan mineral belerang.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Baris 2: Informasi Penting Pendakian -->
+            <div class="info-section">
+                <div class="subsection-header reveal">
+                    <h3 class="subsection-title">Informasi Penting Pendakian</h3>
+                    <p class="subsection-lead">Panduan ringkas jadwal kunjungan, tiket resmi, kondisi suhu, serta profil jalur sebelum berangkat ke Pos Paltuding.</p>
+                </div>
+
+                <div class="info-grid reveal reveal-stagger">
+                    <article class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-card-top">
+                                <div class="info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <span class="info-status-chip">Buka Harian</span>
+                            </div>
+                            <span class="info-label">Jam Operasional &amp; Tiket</span>
+                            <div class="info-metric" id="ticket-metric">02.00 – 12.00 WIB</div>
+                        </div>
+                        <div class="info-card-body">
+                            <div class="info-mini-switch" role="group" aria-label="Pilih informasi ketentuan tiket">
+                                <button type="button" class="mini-pill active" data-ticket-tier="booking">Pemesanan</button>
+                                <button type="button" class="mini-pill" data-ticket-tier="syarat">Syarat</button>
+                                <button type="button" class="mini-pill" data-ticket-tier="tarif">Tarif Resmi</button>
+                            </div>
+                            <div class="info-interactive-readout" id="ticket-readout">
+                                <span class="readout-label">Portal Resmi:</span>
+                                <strong class="readout-value">Wajib Online (QR Code)</strong>
+                            </div>
+                            <button type="button" class="info-detail-toggle" aria-expanded="false" aria-controls="info-detail-ticket">
+                                <span class="toggle-label">Lihat Detail Lengkap</span>
+                                <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="info-detail-collapse" id="info-detail-ticket" aria-hidden="true">
+                                <div class="info-detail-inner">
+                                    <ul class="info-list">
+                                        <li>Gerbang Pos Paltuding buka pukul <strong>02.00–12.00 WIB</strong> dan tutup total tiap <strong>Jumat minggu pertama</strong> per bulan (<em>Ijen Rijik</em>).</li>
+                                        <li>Tiket wajib dipesan online di <a href="https://ayoketamannasional.kehutanan.go.id" target="_blank" rel="noopener noreferrer">AyoKeTamanNasional</a> (tunjukkan QR Code saat masuk) beserta surat sehat dokter yang masih berlaku.</li>
+                                        <li>Tarif masuk WNI/WNA (termasuk asuransi) dapat berubah sewaktu-waktu. Cek nominal terbaru langsung di portal resmi. Tiket yang sudah dibayar bersifat <strong>non-refundable</strong> &amp; tidak dapat dijadwalkan ulang.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-card-top">
+                                <div class="info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="info-status-chip info-status-cool" id="temp-chip">Suhu Puncak</span>
+                            </div>
+                            <span class="info-label">Rata-rata Suhu &amp; Cuaca</span>
+                            <div class="info-metric" id="temp-metric">2°C – 15°C</div>
+                        </div>
+                        <div class="info-card-body">
+                            <div class="info-mini-switch" role="group" aria-label="Simulasi suhu berdasarkan waktu">
+                                <button type="button" class="mini-pill active" data-temp-mode="night">Dini Hari</button>
+                                <button type="button" class="mini-pill" data-temp-mode="day">Siang Hari</button>
+                            </div>
+                            <div class="info-interactive-readout" id="temp-readout">
+                                <span class="readout-label">Dini Hari:</span>
+                                <strong class="readout-value">2°C–5°C (Angin Dingin)</strong>
+                            </div>
+                            <button type="button" class="info-detail-toggle" aria-expanded="false" aria-controls="info-detail-temp">
+                                <span class="toggle-label">Lihat Detail Lengkap</span>
+                                <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="info-detail-collapse" id="info-detail-temp" aria-hidden="true">
+                                <div class="info-detail-inner">
+                                    <ul class="info-list">
+                                        <li>Suhu malam hingga dini hari berkisar <strong>2°C–5°C</strong> dan bisa mendekati <strong>0°C</strong> saat angin puncak bertiup kencang.</li>
+                                        <li>Pada siang hari, suhu kawasan cenderung sejuk di rentang <strong>10°C–15°C</strong> dengan paparan matahari terbuka.</li>
+                                        <li>Kenakan jaket tebal penahan angin, sarung tangan, penutup kepala, serta sepatu berdaya cengkeram baik untuk jalur berpasir.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-card-top">
+                                <div class="info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+                                    </svg>
+                                </div>
+                                <span class="info-status-chip">Jalur ±3 km</span>
+                            </div>
+                            <span class="info-label">Ketinggian &amp; Profil Jalur</span>
+                            <div class="info-metric" id="elev-metric">2.386 mdpl</div>
+                        </div>
+                        <div class="info-card-body">
+                            <div class="info-mini-switch" role="group" aria-label="Pilih titik elevasi jalur">
+                                <button type="button" class="mini-pill" data-elev-point="paltuding">Paltuding</button>
+                                <button type="button" class="mini-pill active" data-elev-point="bibir">Bibir Kawah</button>
+                                <button type="button" class="mini-pill" data-elev-point="dasar">Dasar</button>
+                            </div>
+                            <div class="info-interactive-readout" id="elev-readout">
+                                <span class="readout-label">Puncak Kaldera:</span>
+                                <strong class="readout-value">2.386 mdpl (1,5–2,5 jam)</strong>
+                            </div>
+                            <button type="button" class="info-detail-toggle" aria-expanded="false" aria-controls="info-detail-elev">
+                                <span class="toggle-label">Lihat Detail Lengkap</span>
+                                <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="info-detail-collapse" id="info-detail-elev" aria-hidden="true">
+                                <div class="info-detail-inner">
+                                    <ul class="info-list">
+                                        <li>Pendakian dimulai dari <strong>Pos Paltuding (±1.850 mdpl)</strong> menuju puncak bibir kawah pada elevasi <strong>2.386 mdpl</strong>.</li>
+                                        <li>Permukaan air danau asam berada di ketinggian <strong>±2.145 mdpl</strong> di dasar cekungan kaldera.</li>
+                                        <li>Panjang jalur utama sekitar <strong>±3 km</strong> dengan durasi pendakian rata-rata <strong>1,5–2,5 jam</strong> berjalan kaki.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Baris 3: Sorotan Fenomena Blue Fire (Tema Gelap Kontras Tinggi) -->
+            <article class="bluefire-showcase reveal" data-reveal="scale">
+                <div class="bluefire-ambient-glow" aria-hidden="true"></div>
+                <figure class="bluefire-media reveal" data-reveal="left">
+                    <div class="bluefire-frame">
+                        <img src="Images/bluefire.jpg" alt="Fenomena Api Biru atau Blue Fire di Kawah Ijen pada malam hari" width="1920" height="840" loading="lazy">
+                        <div class="bluefire-frame-glow" aria-hidden="true"></div>
+                    </div>
+                </figure>
+
+                <div class="bluefire-content reveal" data-reveal="right">
+                    <div class="bluefire-story">
+                        <h3 class="bluefire-title">Fenomena Api Biru (Blue Fire)</h3>
+                        <p class="bluefire-desc">
+                            Salah satu daya tarik paling mendunia dari Kawah Ijen adalah kemunculan blue fire atau api biru. Fenomena ini bukanlah lava cair berwarna biru, melainkan pembakaran gas belerang (sulfur) bertekanan dan bersuhu sangat tinggi mencapai sekitar 600°C yang menyembur dari celah batuan solfatara dan bereaksi langsung dengan oksigen di udara.
+                        </p>
+                        <p class="bluefire-desc">
+                            Reaksi pembakaran tersebut memancarkan lidah api berwarna biru elektrik yang hanya bisa disaksikan dengan jelas dalam kondisi gelap gulita sebelum fajar menyingsing, menjadikan Kawah Ijen salah satu lokasi pengamatan api biru abadi paling terkenal di dunia.
+                        </p>
+                    </div>
+
+                    <div class="bluefire-guide">
+                        <div class="guide-item">
+                            <span class="guide-label">Waktu Terbaik Menyaksikan</span>
+                            <p class="guide-text">Sekitar pukul 02.00 – 04.30 WIB saat kondisi langit masih gelap pekat, nyala api biru perlahan memudar ketika cahaya matahari pagi mulai muncul.</p>
+                        </div>
+                        <div class="guide-item">
+                            <span class="guide-label">Jalur Pengamatan &amp; Respirator</span>
+                            <p class="guide-text">Pengunjung dapat mengamati dari bibir kawah atau menuruni jalur berbatu curam (±300–700 m) menuju dasar kawah dengan headlamp serta masker respirator gas belerang (masker kain/medis biasa tidak memadai).</p>
+                        </div>
+                        <div class="guide-item guide-item-alert">
+                            <span class="guide-label">Status Vulkanik &amp; Batas Aman</span>
+                            <p class="guide-text">Kawah Ijen adalah gunung api aktif. Akses turun ke dasar kawah sewaktu-waktu dapat dibatasi sesuai status PVMBG/BBKSDA Jatim. Hindari kontak langsung dengan air danau asam (pH 0–0,5).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bluefire-credit">
+                    <span>
+                        Sumber foto: <a href="https://commons.wikimedia.org/wiki/File:The_blue_fire_of_Kawah_Ijen_1.jpg" target="_blank" rel="noopener noreferrer">Thomas Fuhrmann (snowmanstudios.de, 2018)</a> via Wikipedia / Wikimedia Commons — Lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </span>
+                </div>
+            </article>
+
+            <!-- Penutup & Transisi ke Bagian Berikutnya -->
+            <div class="about-cta reveal">
+                <div class="about-cta-text">
+                    <h3 class="about-cta-title">Siap Merencanakan Pendakian?</h3>
+                    <p class="about-cta-desc">Lanjutkan ke panduan akses rute menuju Pos Paltuding dari arah Bondowoso maupun Banyuwangi.</p>
+                </div>
+                <a href="#rute" class="btn btn-primary about-cta-btn">Lihat Rute Pendakian <span>&rarr;</span></a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: Rute Menuju Kawah Ijen -->
+    <section id="rute" class="route-section">
+        <div class="section-container">
+            <div class="section-intro reveal">
+                <h2 class="section-title">Rute Menuju Kawah Ijen</h2>
+                <p class="content-prose">
+                    Meski Kawah Ijen bisa dicapai dari arah Banyuwangi maupun Bondowoso, jalur kendaraan dari kedua kabupaten tersebut bertemu di satu titik yang sama, yaitu Pos Paltuding.
+                </p>
+            </div>
+
+            <!-- Tahap 1: Tab Switcher Akses Kendaraan Menuju Pos Paltuding -->
+            <div class="route-tabs-panel reveal">
+                <div class="route-tablist" role="tablist" aria-label="Pilih jalur akses kendaraan menuju Pos Paltuding">
+                    <span class="route-tab-glider" id="route-tab-glider" aria-hidden="true"></span>
+                    <button type="button" class="route-tab active" id="tab-banyuwangi" role="tab" aria-selected="true" aria-controls="panel-banyuwangi" data-route-tab="banyuwangi">
+                        <span class="route-tab-title">Via Banyuwangi (Licin)</span>
+                        <span class="route-tab-sub">±30–45 km &middot; 1,5–2 jam</span>
+                    </button>
+                    <button type="button" class="route-tab" id="tab-bondowoso" role="tab" aria-selected="false" aria-controls="panel-bondowoso" data-route-tab="bondowoso" tabindex="-1">
+                        <span class="route-tab-title">Via Bondowoso (Sempol)</span>
+                        <span class="route-tab-sub">±68–70 km &middot; 2–2,5 jam</span>
+                    </button>
+                </div>
+
+                <div class="route-tabpanel" id="panel-banyuwangi" role="tabpanel" aria-labelledby="tab-banyuwangi">
+                    <div class="route-panel-head">
+                        <div>
+                            <h3 class="route-title">Akses Timur: Banyuwangi Kota &rarr; Licin &rarr; Pos Paltuding</h3>
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=-8.18570,114.25660&destination=-8.07316,114.22426" target="_blank" rel="noopener noreferrer" class="route-map-link">Rute Google Maps &nearr;</a>
+                    </div>
+
+                    <div class="route-specs">
+                        <div class="route-spec">
+                            <span class="route-spec-label">Jarak &amp; Waktu Tempuh</span>
+                            <span class="route-spec-value">±30–45 km (1,5–2 jam)</span>
+                        </div>
+                        <div class="route-spec">
+                            <span class="route-spec-label">Karakter Jalan</span>
+                            <span class="route-spec-value">Aspal mulus, tanjakan curam</span>
+                        </div>
+                        <div class="route-spec">
+                            <span class="route-spec-label">Titik Singgah Utama</span>
+                            <span class="route-spec-value">Kec. Licin &amp; Tanjakan Erek-erek</span>
+                        </div>
+                    </div>
+
+                    <p class="route-desc">
+                        Dari pusat Kota Banyuwangi atau Stasiun Ketapang, arahkan kendaraan ke Kecamatan Licin lalu terus menanjak hingga Pos Paltuding. Jalannya beraspal baik, ramai dilalui peserta open trip, dan relatif cepat dicapai.
+                    </p>
+                    <p class="route-note">
+                        Menjelang Paltuding ada beberapa tanjakan sangat curam dan tikungan tajam di kawasan Erek-erek, jadi pastikan rem dan tarikan kendaraan dalam kondisi siap.
+                    </p>
+                </div>
+
+                <div class="route-tabpanel" id="panel-bondowoso" role="tabpanel" aria-labelledby="tab-bondowoso" hidden>
+                    <div class="route-panel-head">
+                        <div>
+                            <h3 class="route-title">Akses Barat: Bondowoso &rarr; Sempol &rarr; Pos Paltuding</h3>
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=-8.05160,114.14080&destination=-8.07316,114.22426" target="_blank" rel="noopener noreferrer" class="route-map-link">Rute Google Maps &nearr;</a>
+                    </div>
+
+                    <div class="route-specs">
+                        <div class="route-spec">
+                            <span class="route-spec-label">Jarak &amp; Waktu Tempuh</span>
+                            <span class="route-spec-value">±68–70 km (2–2,5 jam)</span>
+                        </div>
+                        <div class="route-spec">
+                            <span class="route-spec-label">Karakter Jalan</span>
+                            <span class="route-spec-value">Lebih landai, relatif sepi</span>
+                        </div>
+                        <div class="route-spec">
+                            <span class="route-spec-label">Titik Singgah Utama</span>
+                            <span class="route-spec-value">Perkebunan Kopi &amp; Kawah Wurung</span>
+                        </div>
+                    </div>
+
+                    <p class="route-desc">
+                        Jika berangkat dari arah barat seperti Surabaya, Probolinggo, atau Jember, rute lewat Wonosari dan Kecamatan Sempol (Ijen) lebih efisien karena tidak perlu memutar ke Banyuwangi.
+                    </p>
+                    <p class="route-note">
+                        Jalurnya lebih sepi dengan penerangan malam yang minim, namun tanjakannya cenderung lebih santai dan melewati area perkebunan kopi serta savana Kawah Wurung.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tahap 2: Alur Pendakian Jalan Kaki + Profil Elevasi -->
+            <div class="trail-block reveal">
+                <div class="trail-header">
+                    <h3 class="trail-heading">Alur Pendakian dari Pos Paltuding</h3>
+                    <p class="trail-sub">Satu jalur utama yang ditempuh seluruh pendaki setelah memarkir kendaraan.</p>
+                </div>
+
+                <!-- Diagram Profil Elevasi Jalur -->
+                <div class="elevation-card reveal" data-reveal="scale" id="elevation-card" aria-label="Diagram profil ketinggian jalur pendakian Kawah Ijen">
+                    <div class="elevation-head">
+                        <span class="elevation-title">Profil Ketinggian Jalur</span>
+                        <span class="elevation-meta">Total naik <span class="route-metric" data-count-target="536" data-count-prefix="±" data-count-suffix=" m">±536 m</span> &middot; Jarak <span class="route-metric" data-count-target="3" data-count-prefix="±" data-count-suffix=" km">±3 km</span> ke bibir kawah</span>
+                    </div>
+                    <svg class="elevation-svg" viewBox="0 0 760 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik elevasi dari Pos Paltuding 1.850 mdpl ke Bibir Kawah 2.386 mdpl dan turun ke Dasar Kawah 2.145 mdpl">
+                        <defs>
+                            <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.30" />
+                                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.02" />
+                            </linearGradient>
+                            <clipPath id="descentClip">
+                                <rect class="descent-clip-rect" x="490" y="25" width="0" height="90" />
+                            </clipPath>
+                        </defs>
+                        <!-- Garis Grid Horizontal -->
+                        <line x1="40" y1="38" x2="720" y2="38" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                        <line x1="40" y1="86" x2="720" y2="86" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                        <line x1="40" y1="134" x2="720" y2="134" stroke="#cbd5e1" />
+
+                        <!-- Garis Pandu Vertikal Titik Elevasi -->
+                        <line class="elev-guide-line" x1="85" y1="124" x2="85" y2="134" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 3" />
+                        <line class="elev-guide-line" x1="495" y1="38" x2="495" y2="134" stroke="#0f766e" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+                        <line class="elev-guide-line" x1="665" y1="82" x2="665" y2="134" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                        <!-- Area & Garis Profil -->
+                        <path class="elevation-area" d="M85 124 C190 116, 260 88, 340 68 C405 52, 445 38, 495 38 C550 38, 600 72, 665 82 L665 134 L85 134 Z" fill="url(#elevFill)" />
+                        <path class="elevation-main-line" d="M85 124 C190 116, 260 88, 340 68 C405 52, 445 38, 495 38" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+                        <path class="elevation-descent-line" d="M495 38 C550 38, 600 72, 665 82" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" clip-path="url(#descentClip)" />
+
+                        <!-- Titik 1: Pos Paltuding -->
+                        <circle class="elev-dot" cx="85" cy="124" r="6" fill="#0f766e" stroke="#ffffff" stroke-width="2.5" />
+                        <text x="85" y="155" text-anchor="middle" class="elev-label-title">Pos Paltuding</text>
+                        <text x="85" y="170" text-anchor="middle" class="elev-label-sub">±1.850 mdpl &middot; 0 km</text>
+
+                        <!-- Titik 2: Bibir Kawah -->
+                        <circle class="elev-pulse-ring" cx="495" cy="38" r="12" fill="none" stroke="#14b8a6" stroke-width="2" />
+                        <circle class="elev-dot" cx="495" cy="38" r="6.5" fill="#0f766e" stroke="#ffffff" stroke-width="2.5" />
+                        <text x="495" y="19" text-anchor="middle" class="elev-label-title">Bibir Kawah (Puncak)</text>
+                        <text x="495" y="155" text-anchor="middle" class="elev-label-title">2.386 mdpl</text>
+                        <text x="495" y="170" text-anchor="middle" class="elev-label-sub">±3 km &middot; 1,5–2,5 jam</text>
+
+                        <!-- Titik 3: Dasar Kawah -->
+                        <circle class="elev-dot" cx="665" cy="82" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+                        <text x="665" y="155" text-anchor="middle" class="elev-label-title">Dasar Kawah</text>
+                        <text x="665" y="170" text-anchor="middle" class="elev-label-sub">±2.145 mdpl (Opsional)</text>
+                    </svg>
+                </div>
+
+                <ol class="trail-steps reveal reveal-stagger">
+                    <li class="trail-step">
+                        <div class="step-marker" aria-hidden="true">1</div>
+                        <div class="step-body">
+                            <div class="step-head">
+                                <h4 class="step-title">Pos Paltuding</h4>
+                                <span class="step-stat">±1.850 mdpl</span>
+                            </div>
+                            <p class="step-desc">
+                                Titik temu kedua arah rute sekaligus lokasi pemeriksaan tiket online dan surat sehat. Di area ini tersedia tempat parkir, toilet, warung makan, serta penyewaan senter kepala dan masker gas.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="trail-step">
+                        <div class="step-marker" aria-hidden="true">2</div>
+                        <div class="step-body">
+                            <div class="step-head">
+                                <h4 class="step-title">Jalur Menanjak ke Bibir Kawah</h4>
+                                <span class="step-stat">±3 km &middot; 1,5–2,5 jam</span>
+                            </div>
+                            <p class="step-desc">
+                                Medan berupa jalan tanah padat berpasir yang terus menanjak, lalu sedikit lebih landai menjelang puncak di ketinggian 2.386 mdpl. Dari bibir kawah, danau asam toska sudah terlihat jelas.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="trail-step">
+                        <div class="step-marker" aria-hidden="true">3</div>
+                        <div class="step-body">
+                            <div class="step-head">
+                                <h4 class="step-title">Turun ke Dasar Kawah (Opsional)</h4>
+                                <span class="step-stat">±300–700 m jalur berbatu</span>
+                            </div>
+                            <p class="step-desc">
+                                Jalur berbatu yang sempit dan curam bagi pengunjung yang ingin melihat api biru lebih dekat. Wajib membawa headlamp serta masker respirator gas belerang, dan aksesnya mengikuti kondisi vulkanik harian.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Peta Interaktif (Leaflet.js + OpenStreetMap) -->
+    <section id="peta" class="map-section">
+        <div class="section-container">
+            <div class="section-intro reveal">
+                <h2 class="section-title">Peta Kawasan Kawah Ijen</h2>
+                <p class="content-prose">
+                    Gunakan peta interaktif berikut untuk melihat posisi Kawah Ijen, Pos Paltuding, serta titik akses dari arah Banyuwangi maupun Bondowoso.
+                </p>
+            </div>
+
+            <div class="map-panel reveal">
+                <div class="map-toolbar" role="group" aria-label="Pintasan titik lokasi di peta">
+                    <button type="button" class="map-btn active" data-target="all">Semua Titik</button>
+                    <button type="button" class="map-btn" data-target="kawah">Kawah Ijen</button>
+                    <button type="button" class="map-btn" data-target="paltuding">Pos Paltuding</button>
+                    <button type="button" class="map-btn" data-target="banyuwangi">Arah Banyuwangi (Licin)</button>
+                    <button type="button" class="map-btn" data-target="bondowoso">Arah Bondowoso (Sempol)</button>
+                </div>
+
+                <div class="map-active-info" id="map-active-info" aria-live="polite">
+                    <span class="map-active-badge" id="map-active-badge">Ikhtisar Kawasan</span>
+                    <span class="map-active-text" id="map-active-text">Menampilkan seluruh titik utama: Kawah Ijen (2.386 mdpl), Pos Paltuding (±1.850 mdpl), serta rute kendaraan dari Banyuwangi dan Bondowoso.</span>
+                </div>
+
+                <div class="map-canvas-wrap">
+                    <div id="peta-ijen" class="leaflet-canvas" aria-label="Peta interaktif kawasan wisata Kawah Ijen"></div>
+                    <div class="map-legend" aria-label="Legenda penanda peta">
+                        <span class="legend-item">
+                            <span class="legend-dot legend-dot-kawah" aria-hidden="true"></span>
+                            <span>Kawah Ijen</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot legend-dot-paltuding" aria-hidden="true"></span>
+                            <span>Pos Paltuding</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot legend-dot-access" aria-hidden="true"></span>
+                            <span>Akses Kendaraan</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-line legend-line-trail" aria-hidden="true"></span>
+                            <span>Jalur Pendakian</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-line legend-line-vehicle" aria-hidden="true"></span>
+                            <span>Rute Kendaraan</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="map-bar-footer">
+                    <span class="map-coords-note">Koordinat Puncak: 8°03'28"S 114°14'31"E</span>
+                    <div class="map-external-links">
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=-8.18570,114.25660&destination=-8.07316,114.22426" target="_blank" rel="noopener noreferrer">Buka Rute Banyuwangi di Google Maps &nearr;</a>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=-8.05160,114.14080&destination=-8.07316,114.22426" target="_blank" rel="noopener noreferrer">Buka Rute Bondowoso di Google Maps &nearr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Galeri Dokumentasi Kawah Ijen -->
+    <section id="galeri" class="gallery-section">
+        <div class="section-container">
+            <div class="section-intro reveal">
+                <h2 class="section-title">Galeri Kawah Ijen</h2>
+                <p class="content-prose">
+                    Potret suasana Pos Paltuding, aktivitas penambang belerang, kerajinan lokal, hingga panorama kawah toska dan api biru. Klik foto untuk melihat tampilan penuh beserta deskripsi singkatnya.
+                </p>
+            </div>
+
+            <div class="gallery-grid reveal reveal-stagger" id="gallery-grid">
+                <button type="button" class="gallery-card gallery-card--portrait" data-gallery-index="0" aria-label="Buka detail foto Gerbang Pos Paltuding">
+                    <div class="gallery-thumb">
+                        <img src="Images/Gerbangkawahijen.jpg" alt="Gerbang jalur pendakian Pos Paltuding Kawah Ijen" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Titik Awal</span>
+                        <h3 class="gallery-card-title">Gerbang Pos Paltuding</h3>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card gallery-card--portrait" data-gallery-index="1" aria-label="Buka detail foto Penambang Belerang Tradisional">
+                    <div class="gallery-thumb">
+                        <img src="Images/penambangbelerang.jpg" alt="Penambang belerang tradisional dengan keranjang pikul dan headlamp di Kawah Ijen" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Aktivitas Lokal</span>
+                        <h3 class="gallery-card-title">Penambang Belerang</h3>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card gallery-card--landscape" data-gallery-index="2" aria-label="Buka detail foto Souvenir Kerajinan Belerang">
+                    <div class="gallery-thumb">
+                        <img src="Images/souvenir.jpg" alt="Aneka souvenir patung dan ukiran dari cetakan belerang Gunung Ijen" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Kerajinan</span>
+                        <h3 class="gallery-card-title">Souvenir Belerang</h3>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card gallery-card--landscape" data-gallery-index="3" aria-label="Buka detail foto Jasa Kereta Dorong">
+                    <div class="gallery-thumb">
+                        <img src="Images/keretadorong.jpeg" alt="Jasa kereta dorong atau troli penarik wisatawan di jalur tanjakan Kawah Ijen" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Transportasi Jalur</span>
+                        <h3 class="gallery-card-title">Jasa Kereta Dorong</h3>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card gallery-card--portrait" data-gallery-index="4" aria-label="Buka detail foto Panorama Danau Kawah Toska">
+                    <div class="gallery-thumb">
+                        <img src="Images/kawahijen2.jpg" alt="Panorama danau kawah asam berwarna hijau toska dan tebing putih Kawah Ijen" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Panorama Pagi</span>
+                        <h3 class="gallery-card-title">Danau Kawah Toska</h3>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-card gallery-card--landscape" data-gallery-index="5" aria-label="Buka detail foto Panorama Api Biru">
+                    <div class="gallery-thumb">
+                        <img src="Images/bluefire2.jpg" alt="Nyala api biru dari pembakaran gas belerang di kaldera Kawah Ijen pada malam hari" loading="lazy">
+                        <span class="gallery-hover-badge">Lihat Foto</span>
+                    </div>
+                    <div class="gallery-card-meta">
+                        <span class="gallery-tag">Fenomena Malam</span>
+                        <h3 class="gallery-card-title">Panorama Blue Fire</h3>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal Galeri -->
+    <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-backdrop" data-lightbox-close></div>
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau foto (Esc)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="lightbox-stage">
+                <figure class="lightbox-figure">
+                    <div class="lightbox-bg" id="lightbox-bg" aria-hidden="true"></div>
+                    <img src="" alt="" class="lightbox-img" id="lightbox-img">
+                </figure>
+
+                <div class="lightbox-caption" id="lightbox-caption">
+                    <div class="lightbox-caption-top">
+                        <span class="lightbox-tag" id="lightbox-tag"></span>
+                        <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+                    </div>
+                    <h3 class="lightbox-title" id="lightbox-title"></h3>
+                    <p class="lightbox-desc" id="lightbox-desc"></p>
+                    <p class="lightbox-source" id="lightbox-source"></p>
+                </div>
+            </div>
+
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Section: FAQ (Pertanyaan yang Sering Diajukan) -->
+    <section id="faq" class="faq-section">
+        <div class="section-container">
+            <div class="section-intro reveal">
+                <h2 class="section-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <p class="content-prose">
+                    Ringkasan jawaban seputar akses, pemesanan tiket resmi, jam buka, hingga persiapan pendakian ke Kawah Ijen.
+                </p>
+            </div>
+
+            <div class="faq-list reveal" id="faq-list">
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                        <span class="faq-q-text">Di mana lokasi Kawah Ijen dan bagaimana akses ke Pos Paltuding?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Kawah Ijen berada di perbatasan Kabupaten Bondowoso dan Banyuwangi, Jawa Timur. Baik dari arah Banyuwangi (via Kecamatan Licin) maupun Bondowoso (via Kecamatan Sempol), seluruh jalur kendaraan bermuara di titik yang sama yaitu <strong>Pos Paltuding</strong> (±1.850 mdpl) sebagai gerbang awal pendakian jalan kaki sejauh ±3 km.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                        <span class="faq-q-text">Bagaimana cara memesan tiket masuk dan berapa tarif terbarunya?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Tiket wajib dipesan secara online melalui portal resmi <a href="https://ayoketamannasional.kehutanan.go.id" target="_blank" rel="noopener noreferrer">AyoKeTamanNasional</a> karena kuota dibatasi dan bukti QR Code harus ditunjukkan di gerbang. Tarif WNI maupun WNA (termasuk asuransi) dapat berubah sewaktu-waktu sesuai kebijakan pengelola, sehingga disarankan mengecek harga langsung di portal resmi. Pastikan memilih tanggal kunjungan sesuai hari pendakian dini hari (misalnya tiba Sabtu malam untuk mendaki Minggu dini hari, pilih tiket hari Minggu), karena tiket yang sudah dibayar bersifat <em>non-refundable</em> dan tidak bisa dijadwalkan ulang.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                        <span class="faq-q-text">Kapan jam operasional Pos Paltuding dan kapan kawasan ditutup?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Gerbang Pos Paltuding umumnya dibuka pukul <strong>02.00–12.00 WIB</strong> setiap hari. Kawasan TWA Kawah Ijen juga tutup total setiap <strong>Jumat minggu pertama</strong> setiap bulan untuk kegiatan bersih gunung (<em>Ijen Rijik</em>), serta dapat ditutup sementara sewaktu-waktu jika aktivitas vulkanik meningkat sesuai rekomendasi PVMBG/BBKSDA Jatim.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                        <span class="faq-q-text">Kapan waktu terbaik untuk berkunjung ke Kawah Ijen?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-4" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Secara musiman, periode kemarau (sekitar April–Oktober) cenderung lebih cerah dengan jalur tidak licin. Untuk jam kunjungan, pendaki biasanya mulai naik pukul <strong>02.00 WIB</strong> agar bisa menyaksikan fenomena Blue Fire sebelum subuh, lalu menikmati matahari terbit dan warna danau toska pada pukul <strong>05.30–07.30 WIB</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+                        <span class="faq-q-text">Apakah fenomena Blue Fire selalu bisa dilihat dari dekat?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-5" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Blue Fire merupakan pembakaran gas belerang bersuhu tinggi yang hanya tampak jelas saat kondisi gelap gulita (sekitar pukul 02.00–04.30 WIB) dan bergantung pada arah angin serta kepekatan asap belerang. Akses turun ke dasar kawah juga mengikuti status keamanan vulkanik harian dari petugas di lapangan.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+                        <span class="faq-q-text">Apa saja syarat dan perlengkapan yang wajib disiapkan?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-6" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Pengunjung wajib menyiapkan tiket QR Code, identitas asli sesuai data pemesanan, serta <strong>surat keterangan sehat</strong> yang masih berlaku. Untuk perlengkapan, bawa jaket tebal penahan angin (suhu dini hari bisa 2°C–5°C), sepatu berdaya cengkeram baik, senter kepala (<em>headlamp</em>), serta <strong>masker respirator gas belerang</strong> jika berencana mendekati area kawah.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-7">
+                        <span class="faq-q-text">Fasilitas apa saja yang tersedia di area Pos Paltuding?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-7" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Di sekitar Pos Paltuding tersedia area parkir kendaraan roda dua maupun roda empat, loket pemeriksaan tiket, toilet umum, musala, warung makan dan minuman hangat, serta tempat penyewaan senter kepala, jaket, masker respirator, hingga jasa kereta dorong (taksi Ijen) di sepanjang jalur pendakian.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-8">
+                        <span class="faq-q-text">Apakah pengunjung wajib menggunakan pemandu wisata lokal?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-8" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>
+                                Untuk jalur utama dari Pos Paltuding ke bibir kawah, rutenya lebar dan jelas sehingga bisa ditempuh mandiri bagi pendaki yang sudah terbiasa. Namun jika baru pertama kali berkunjung atau berencana turun ke dasar kawah saat gelap untuk melihat Blue Fire, sangat disarankan menggunakan jasa pemandu lokal berlisensi demi keamanan dan navigasi.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p class="footer-note">Tugas Akhir Workshop Desain Web D3 Teknik Informatika A</p>
+                <p class="footer-disclaimer">
+                    <strong>Disclaimer:</strong> Website ini dibuat semata-mata sebagai tugas akhir mata kuliah dan <strong>bukan situs resmi</strong> pengelola Taman Wisata Alam Kawah Ijen. Website ini <strong>tidak menyediakan jual beli tiket</strong>, pemesanan, maupun layanan wisata apa pun, dan hanya memaparkan panorama serta informasi umum tentang Kawah Ijen.
+                </p>
+                <p class="footer-disclaimer">
+                    Informasi jam buka, tarif, aturan kunjungan, dan status vulkanik dapat berubah sewaktu-waktu. Untuk pemesanan tiket dan informasi terbaru, silakan merujuk langsung ke portal resmi <a href="https://ayoketamannasional.kehutanan.go.id" target="_blank" rel="noopener noreferrer">AyoKeTamanNasional</a> atau pengelola kawasan.
+                </p>
+                <p class="footer-disclaimer">
+                    Foto dan materi visual dimiliki oleh pemilik masing-masing; sumber dicantumkan pada setiap foto.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 <strong>Afrizal Dwi Nugraha</strong>. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
